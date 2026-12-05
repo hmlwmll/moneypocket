@@ -5,7 +5,7 @@
 딱딱한 뉴스 대신 부드러운 톤으로 읽히도록 만들었습니다.
 단일 HTML 파일(`index.html`)에 CSS·JS가 모두 들어 있고, 로그인·저장만 Supabase(CDN)에서 가져옵니다.
 
-- 공개 주소: https://hmlwmll.github.io/Finbrief/
+- 공개 주소: https://hmlwmll.github.io/moneypocket/
 - 아이콘: 주머니(포켓) 심볼 — 브라우저 탭(SVG 파비콘)과 아이폰 홈 화면(apple-touch-icon PNG)용
 
 ## 기능
@@ -27,6 +27,6 @@
 ## Supabase 설정
 
 1. SQL Editor에서 [`supabase-schema.sql`](supabase-schema.sql)을 실행 (표 + RLS 정책 생성)
-2. Authentication → URL Configuration 의 `Site URL`·`Redirect URLs`에 `https://hmlwmll.github.io/Finbrief/` 추가
+2. Authentication → URL Configuration 의 `Site URL`·`Redirect URLs`에 `https://hmlwmll.github.io/moneypocket/` 추가
    (인증 메일 링크가 이 주소로 돌아옵니다)
 3. 프로젝트 URL과 Publishable Key는 `index.html` 상단 `SUPABASE_URL` / `SUPABASE_KEY` 에 들어 있습니다.
