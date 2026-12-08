@@ -648,10 +648,39 @@
   .fb.no{background:#FBEFEA;border:1px solid #F1D9CE;color:#7C4231}
   .fb b{display:block;margin-bottom:3px;font-weight:800}
 
+  /* ── 그림일기 ─────────────────────────── */
+  .diary-date{
+    flex:0 0 auto;padding:3px 10px;border-radius:999px;white-space:nowrap;
+    background:var(--sand-weak);border:1px solid #EFE2CB;
+    font-family:var(--font-round);font-size:12px;color:var(--sand-ink);letter-spacing:-0.01em;
+  }
+  .diary-list{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .diary-item{
+    width:100%;max-width:420px;margin:0;padding:10px 10px 2px;border-radius:26px;
+    background:var(--surface-warm);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .diary-item img{
+    display:block;width:100%;height:auto;border-radius:18px;
+    background:var(--bg);aspect-ratio:3/4;
+  }
+  .diary-cap{padding:9px 8px 10px;text-align:center}
+  .diary-cap p{
+    margin:0;font-family:var(--font-round);font-size:13.5px;line-height:1.5;
+    color:#3B372F;letter-spacing:-0.02em;word-break:keep-all;
+  }
+  .diary-cap a{
+    display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 10px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    color:#5A6F8C;font-size:11px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .diary-cap a:hover{background:#F7FAFE;border-color:#CADAEC;color:var(--blue-deep)}
+  .diary-cap a svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
   /* ── 반응형 ───────────────────────────── */
   @media (max-width:600px){
     .toolbar{gap:10px}
-    .seg{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:2px}
+    .seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}
     .seg-btn{justify-content:center;padding:9px 6px;font-size:12.5px}
     .chips{
       margin-left:0;width:100%;margin-right:-2px;
@@ -808,6 +837,7 @@
         <button class="seg-btn is-active" role="tab" aria-selected="true" data-tab="today" id="tab-today" aria-controls="panel-today">오늘의 이슈</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="word" id="tab-word" aria-controls="panel-word" tabindex="-1">금융 용어</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz" aria-controls="panel-quiz" tabindex="-1">퀴즈</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-tab="diary" id="tab-diary" aria-controls="panel-diary" tabindex="-1">그림일기</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="pocket" id="tab-pocket" aria-controls="panel-today" tabindex="-1">내 포켓 <span class="count" id="scrapCount">0</span></button>
       </div>
 
@@ -1251,6 +1281,32 @@
     </section>
     </section><!-- /#panel-quiz -->
 
+    <section class="tab-panel" id="panel-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
+    <div class="sec-head">
+      <h3>오늘의 그림일기</h3>
+      <span class="diary-date">2026.12.08 화요일</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+
+    <div class="diary-list">
+      <figure class="diary-item">
+        <img src="assets/diary/2026-12-08-lgensol.jpg" width="1080" height="1440" alt="배터리 세 개가 컨베이어 벨트 위에 놓이고 가운데 자물쇠가 잠겨 멈춰 선 그림" decoding="async">
+        <figcaption class="diary-cap">
+          <p>사이버 공격 한방에 멈춘 '배터리 심장'</p>
+          <a href="https://www.hankyung.com/article/2026120748971" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+        </figcaption>
+      </figure>
+
+      <figure class="diary-item">
+        <img src="assets/diary/2026-12-08-tesla-spacex.jpg" width="1080" height="1440" alt="자동차와 로켓이 서로 반대 화살표를 향해 멀어지는 그림" decoding="async">
+        <figcaption class="diary-cap">
+          <p>테슬라-스페이스X 합병 무산…4700조 '머스크 제국' 좌절</p>
+          <a href="https://www.hankyung.com/article/2026120752061" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+        </figcaption>
+      </figure>
+    </div>
+    </section><!-- /#panel-diary -->
+
     <p class="foot">
       <span class="rule"></span>
       <strong>머니포켓 · moneypocket</strong> — 오늘의 금융시장 동향을 하루 5분, 주머니에 쏙 (프로토타입)<br>
@@ -1396,6 +1452,7 @@
   var panelToday = document.getElementById('panel-today');
   var panelWord  = document.getElementById('panel-word');
   var panelQuiz  = document.getElementById('panel-quiz');
+  var panelDiary = document.getElementById('panel-diary');
   var catChips   = document.getElementById('catChips');
   var tagBar     = document.getElementById('tagBar');
 
@@ -1484,6 +1541,7 @@
     if (panelToday) panelToday.hidden = !isList;
     if (panelWord)  panelWord.hidden  = tab !== 'word';
     if (panelQuiz)  panelQuiz.hidden  = tab !== 'quiz';
+    if (panelDiary) panelDiary.hidden = tab !== 'diary';
 
     var isListTab = tab === 'today' || tab === 'pocket';
     if (catChips) catChips.hidden = !isListTab;
