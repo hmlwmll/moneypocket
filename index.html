@@ -191,6 +191,21 @@
   .market-src .ms-row{display:flex;align-items:baseline;gap:8px}
   .market-src .ms-row > b{flex:0 0 auto;min-width:24px}
   .market-src .ms-row > span{flex:1 1 auto;min-width:0}
+  .market-src .ms-details > summary{
+    display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;
+    padding:1px 0;cursor:pointer;list-style:none;font-weight:800;color:var(--ink-3);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .market-src .ms-details > summary::-webkit-details-marker{display:none}
+  .market-src .ms-details > summary::after{
+    content:"";width:5px;height:5px;margin-top:-2px;
+    border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  .market-src .ms-details[open] > summary::after{transform:rotate(-135deg);margin-top:1px}
+  .market-src .ms-details > summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  .market-src .ms-details > summary:hover{color:var(--ink-2)}
+  .market-src .ms-body{padding-top:9px}
 
   /* ── 툴바: 탭 + 필터 ───────────────────── */
   .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 16px}
@@ -827,8 +842,13 @@
         </div>
       </div>
       <div class="market-src">
-        <p class="ms-row"><b>기준</b><span>2026.12.08 15:30 정규장 마감(12.09 09:00 개장 전 최신 거래일 종가) · 원/달러는 12.08 15:30 주간거래 종가(전일 종가 1,314.40원 대비 +5.80원) · 국고채는 금투협 최종호가수익률 12.08 장 마감 · 기준금리는 2026.11.26 결정값(3.00→3.25%)</span></p>
-        <p class="ms-row"><b>출처</b><span>코스피·코스닥 — 한국거래소(뉴스1·연합뉴스 12.08)<br>원/달러 — 서울외환시장 주간거래 종가(연합뉴스 12.08)<br>국고채 금리 — 금융투자협회 최종호가수익률(연합뉴스·이투데이 12.08)<br>기준금리 — 한국은행(2026.11.26 결정)</span></p>
+        <details class="ms-details">
+          <summary>지표 기준·출처 보기</summary>
+          <div class="ms-body">
+            <p class="ms-row"><b>기준</b><span>2026.12.08 15:30 정규장 마감(12.09 09:00 개장 전 최신 거래일 종가) · 원/달러는 12.08 15:30 주간거래 종가(전일 종가 1,314.40원 대비 +5.80원) · 국고채는 금투협 최종호가수익률 12.08 장 마감 · 기준금리는 2026.11.26 결정값(3.00→3.25%)</span></p>
+            <p class="ms-row"><b>출처</b><span>코스피·코스닥 — 한국거래소(뉴스1·연합뉴스 12.08)<br>원/달러 — 서울외환시장 주간거래 종가(연합뉴스 12.08)<br>국고채 금리 — 금융투자협회 최종호가수익률(연합뉴스·이투데이 12.08)<br>기준금리 — 한국은행(2026.11.26 결정)</span></p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1281,11 +1301,19 @@
     <section class="tab-panel" id="panel-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
     <div class="sec-head">
       <h3>오늘의 그림일기</h3>
-      <span class="diary-date">2026.12.08 화요일</span>
+      <span class="diary-date">2026.12.09 수요일</span>
       <span class="line" aria-hidden="true"></span>
     </div>
 
     <div class="diary-list">
+      <figure class="diary-item">
+        <img src="assets/diary/2026-12-09-sky-chwiup.jpg" width="1080" height="1440" alt="책 위에 놓인 학사모와 그 옆에 놓인 군화 사이로 점선 화살표가 이어지는 그림" decoding="async">
+        <figcaption class="diary-cap">
+          <p>SKY 나와도 최저임금… 다시 군대 간다</p>
+          <a href="https://www.hankyung.com/article/2026120874821" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+        </figcaption>
+      </figure>
+
       <figure class="diary-item">
         <img src="assets/diary/2026-12-08-lgensol.jpg" width="1080" height="1440" alt="배터리 세 개가 컨베이어 벨트 위에 놓이고 가운데 자물쇠가 잠겨 멈춰 선 그림" decoding="async">
         <figcaption class="diary-cap">
