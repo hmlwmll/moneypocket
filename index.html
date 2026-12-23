@@ -663,39 +663,10 @@
   .fb.no{background:#FBEFEA;border:1px solid #F1D9CE;color:#7C4231}
   .fb b{display:block;margin-bottom:3px;font-weight:800}
 
-  /* ── 그림일기 ─────────────────────────── */
-  .diary-date{
-    flex:0 0 auto;padding:3px 10px;border-radius:999px;white-space:nowrap;
-    background:var(--sand-weak);border:1px solid #EFE2CB;
-    font-family:var(--font-round);font-size:12px;color:var(--sand-ink);letter-spacing:-0.01em;
-  }
-  .diary-list{display:flex;flex-direction:column;align-items:center;gap:18px}
-  .diary-item{
-    width:100%;max-width:420px;margin:0;padding:10px 10px 2px;border-radius:26px;
-    background:var(--surface-warm);border:1px solid var(--line);box-shadow:var(--shadow);
-  }
-  .diary-item img{
-    display:block;width:100%;height:auto;border-radius:18px;
-    background:var(--bg);aspect-ratio:3/4;
-  }
-  .diary-cap{padding:9px 8px 10px;text-align:center}
-  .diary-cap p{
-    margin:0;font-family:var(--font-round);font-size:13.5px;line-height:1.5;
-    color:#3B372F;letter-spacing:-0.02em;word-break:keep-all;
-  }
-  .diary-cap a{
-    display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 10px;border-radius:999px;
-    background:#fff;border:1px solid var(--line);
-    color:#5A6F8C;font-size:11px;font-weight:800;letter-spacing:-0.02em;text-decoration:none;
-    transition:background .15s,border-color .15s,color .15s;
-  }
-  .diary-cap a:hover{background:#F7FAFE;border-color:#CADAEC;color:var(--blue-deep)}
-  .diary-cap a svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
   /* ── 반응형 ───────────────────────────── */
   @media (max-width:600px){
     .toolbar{gap:10px}
-    .seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}
+    .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:2px}
     .seg-btn{justify-content:center;padding:9px 6px;font-size:12.5px}
     .chips{
       margin-left:0;width:100%;margin-right:-2px;
@@ -857,7 +828,6 @@
         <button class="seg-btn is-active" role="tab" aria-selected="true" data-tab="today" id="tab-today" aria-controls="panel-today">오늘의 이슈</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="word" id="tab-word" aria-controls="panel-word" tabindex="-1">금융 용어</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz" aria-controls="panel-quiz" tabindex="-1">퀴즈</button>
-        <button class="seg-btn" role="tab" aria-selected="false" data-tab="diary" id="tab-diary" aria-controls="panel-diary" tabindex="-1">그림일기</button>
         <button class="seg-btn" role="tab" aria-selected="false" data-tab="pocket" id="tab-pocket" aria-controls="panel-today" tabindex="-1">내 포켓 <span class="count" id="scrapCount">0</span></button>
       </div>
 
@@ -1295,131 +1265,6 @@
 </section><!-- /#panel-quiz -->
 
 
-    <section class="tab-panel" id="panel-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
-    <div class="sec-head">
-      <h3>오늘의 그림일기</h3>
-      <span class="diary-date">2026.12.23 수요일</span>
-      <span class="line" aria-hidden="true"></span>
-    </div>
-
-    <div class="diary-list">
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-23-livelihood-drive.jpg" width="1080" height="1440" alt="'민생 드라이브…일자리·주거·금융에 50조' 그림 — 왼쪽엔 '3대 민생 프로젝트' 항목 상자(일자리 11.5조·공공 150만+민간 89만, 서민금융 3.7조·207만 명, 주거 35조·공적주택 119만 가구), 가운데엔 '재정 50조'(+16조, 약 700만 명 지원)와 '2027 성장률 3.9%'(2026 3.8% → 2027 3.9%, 2021년 이후 최고) 카드, 오른쪽엔 '공적주택 119만 가구' 팻말을 단 집과 '보편형 임대 4인 월 1,299만원까지', '청년 버팀목 39세·보증금 4억' 메모가 있는 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>민생 드라이브…일자리·주거·금융에 50조</p>
-          <a href="https://www.hankyung.com/article/2026122262151" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-22-hbm-offensive.jpg" width="1080" height="1440" alt="'HBM에 20조+α…삼성, 물량 총공세' 그림 — 왼쪽엔 '20조+α' 배지를 단 삼성 평택 공장('P4·P5 신설 + P3 전환'), 가운데엔 'HBM 월 생산능력 (웨이퍼)' 막대그래프(6세대 HBM 대비 +30%, 월 최대 16만 장, 전체 D램 75만 장의 21%, 내년 공급 물량 완판), 오른쪽엔 1c D램 층을 쌓고 베이스 다이를 얹은 'HBM4E' 칩 적층 그림(내년 상반기 첫 출시)" decoding="async">
-        <figcaption class="diary-cap">
-          <p>HBM에 20조+α…삼성, 물량 총공세</p>
-          <a href="https://www.hankyung.com/article/2026122136981" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-21-housing-split.jpg" width="1080" height="1440" alt="'노·도·강은 팔고, 강남3구는 물려줬다' 그림 — 왼쪽엔 '매도' 팻말을 단 아파트와 '+93.5%' 상승 화살표(매도 2,204명, 노원 아파트값 +14.11%), 가운데엔 '노·도·강 93.5% vs 강남3구 1.8%(강남구 -21.3%)' 막대그래프와 '서울 전체 1만3,598명 (+32.3%)', 오른쪽엔 리본을 단 집과 '증여', '버티기' 태그(증여 2,585건 +57.6%, 강남3구 매매 7,875건 -31.9%, 강남 아파트값 19주째 하락)" decoding="async">
-        <figcaption class="diary-cap">
-          <p>노·도·강은 팔고, 강남3구는 물려줬다</p>
-          <a href="https://www.hankyung.com/article/2026122012881" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-19-gpu-winter.jpg" width="1080" height="1440" alt="왕관을 쓴 'GPU 엔비디아' 칩 옆에 'B200 14.21달러 vs 트레이니엄3 4.47달러(1/3)' 막대그래프, '빅테크 자체 칩 +85% vs 엔비디아 GPU +30%' 메모, 아마존 트레이니엄3·구글 TPU 칩에서 왼쪽으로 뻗은 '빅테크의 반격' 화살표가 있고, '17일 주가 +11.75%·137.77달러(고점 대비 -42.4%)', '구글 TPU 외부 매출 13배', '3Q 매출총이익률 74.8%·영업현금 483억달러'가 적힌 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>엔비디아 3분의 1 가격이라니…'무서운 반격' 시작됐다</p>
-          <a href="https://www.hankyung.com/article/2026121895621" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-18-construction-crash.jpg" width="1080" height="1440" alt="'일자리 16만 개 증발' 팻말을 매단 타워크레인 옆에 '공사 중단' 골조와 셔터 내린 건설사 사무실이 서 있고, '건설업 매출 487→438조(-10.0%)' 막대그래프, '건설사 폐업 5,153건' 메모, '폐업' 도장과 '은행 연체율 0.65%' 표시, 노란 안전모가 놓인 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>1년 새 일자리 16만개 증발한 '이곳'…26년 만의 최악 불황</p>
-          <a href="https://www.hankyung.com/article/2026121772671" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-17-older-younger.jpg" width="1080" height="1440" alt="'6070 은퇴 포기' 팻말 아래 앞치마를 두른 고령 노동자가 대걸레와 양동이 옆에 서 있고, '2030 구직 포기' 팻말 아래 책상에 앉은 청년이 노트북과 이력서 더미를 마주한 채 내려가는 화살표를 받는 그림. 가운데에는 대기업 신규 일자리 7.8에서 4.2로 줄어든 막대그래프와 '세대 역전' 표시가 있다" decoding="async">
-        <figcaption class="diary-cap">
-          <p>6070 은퇴 포기, 2030 구직 포기</p>
-          <a href="https://www.hankyung.com/article/2026121646531" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-16-sk-japan.jpg" width="1080" height="1440" alt="'한국 메모리' 명패가 붙은 웨이퍼와 '일본 소부장' 명패가 붙은 공장이 마주 보고, 가운데 '후공정' 칩이 점선을 따라 건너가며, 위에 '미야기현' 팻말과 '美中 갈등 → 리스크 분산' 메모가 놓인 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>최태원의 '한·일 경제공동체' 속도 낸다</p>
-          <a href="https://www.hankyung.com/article/2026121519841" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-15-double-trap.jpg" width="1080" height="1440" alt="'조희대 탄핵'·'한준호 임명' 명패가 붙은 두 개의 톱니 덫 사이에서 '與' 깃발이 양쪽 사슬에 팽팽히 당겨지고, 옆에 지지율이 29.6%까지 떨어진 그래프가 그려진 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>조희대·한준호 '이중 덫'에 갇힌 與</p>
-          <a href="https://www.hankyung.com/article/2026121493271" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-14-ms-datacenter.jpg" width="1080" height="1440" alt="'전력망 포화' 팻말이 붙은 송전탑과 소켓에 꽂히지 못한 플러그, MS 데이터센터 건물과 일본으로 향하는 화살표, 수조원 돈가방이 그려진 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>한국에 수조원 쏟아부으려던 MS…일본으로 눈 돌린 이유</p>
-          <a href="https://www.hankyung.com/article/2026121367721" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-12-ai-jobs.jpg" width="1080" height="1440" alt="게임 패드에서 사람의 손이 떨어지고 오른쪽 로봇 팔이 패드를 집어 가는 모습, 빈 사무용 의자와 바닥에 흩어진 이력서, '신입 0명' 팻말이 그려진 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>AI의 일자리 침탈…게임사에 먼저 온 미래</p>
-          <a href="https://www.hankyung.com/article/2026121150981" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-11-impeachment.jpg" width="1080" height="1440" alt="기둥이 늘어선 대법원 건물과 7시 9분에 멈춘 시계, 그 아래 '직무정지' 팻말, 받침대 위에 놓인 법봉이 그려진 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>조희대 탄핵…초유의 사법수장 직무정지</p>
-          <a href="https://www.hankyung.com/article/2026121028401" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-11-five-bombs.jpg" width="1080" height="1440" alt="시계와 경고 표지, 건물 앞에 불꽃이 붙은 시한폭탄 다섯 개가 1번부터 5번까지 놓인 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>내년이 더 무섭다… 한국 대기업들 덮칠 '5대 시한폭탄'</p>
-          <a href="https://www.hankyung.com/article/2026121028411" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-10-yen-drop.jpg" width="1080" height="1440" alt="엔화 동전 옆으로 아래를 향한 점선 화살표가 있고, 반창고를 붙인 220조 돈가방에서 동전이 흘러나온 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>220조 쏟아도 161엔… '백약이 무효' 엔저</p>
-          <a href="https://www.hankyung.com/article/2026120901351" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-09-sky-chwiup.jpg" width="1080" height="1440" alt="책 위에 놓인 학사모와 그 옆에 놓인 군화 사이로 점선 화살표가 이어지는 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>SKY 나와도 최저임금… 다시 군대 간다</p>
-          <a href="https://www.hankyung.com/article/2026120874821" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-08-lgensol.jpg" width="1080" height="1440" alt="배터리 세 개가 컨베이어 벨트 위에 놓이고 가운데 자물쇠가 잠겨 멈춰 선 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>사이버 공격 한방에 멈춘 '배터리 심장'</p>
-          <a href="https://www.hankyung.com/article/2026120748971" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-
-      <figure class="diary-item">
-        <img src="assets/diary/2026-12-08-tesla-spacex.jpg" width="1080" height="1440" alt="자동차와 로켓이 서로 반대 화살표를 향해 멀어지는 그림" decoding="async">
-        <figcaption class="diary-cap">
-          <p>테슬라-스페이스X 합병 무산…4700조 '머스크 제국' 좌절</p>
-          <a href="https://www.hankyung.com/article/2026120752061" target="_blank" rel="noopener noreferrer">원문 · 한국경제 A1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
-        </figcaption>
-      </figure>
-    </div>
-    </section><!-- /#panel-diary -->
-
     <p class="foot">
       <span class="rule"></span>
       <strong>머니포켓 · moneypocket</strong> — 오늘의 금융시장 동향을 하루 5분, 주머니에 쏙 (프로토타입)<br>
@@ -1565,7 +1410,6 @@
   var panelToday = document.getElementById('panel-today');
   var panelWord  = document.getElementById('panel-word');
   var panelQuiz  = document.getElementById('panel-quiz');
-  var panelDiary = document.getElementById('panel-diary');
   var catChips   = document.getElementById('catChips');
   var tagBar     = document.getElementById('tagBar');
 
@@ -1654,7 +1498,6 @@
     if (panelToday) panelToday.hidden = !isList;
     if (panelWord)  panelWord.hidden  = tab !== 'word';
     if (panelQuiz)  panelQuiz.hidden  = tab !== 'quiz';
-    if (panelDiary) panelDiary.hidden = tab !== 'diary';
 
     var isListTab = tab === 'today' || tab === 'pocket';
     if (catChips) catChips.hidden = !isListTab;
